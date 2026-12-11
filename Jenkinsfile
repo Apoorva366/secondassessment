@@ -1,8 +1,8 @@
-pipeline {
+﻿pipeline {
     agent any
 
     tools {
-        jdk 'JDK 17'
+        jdk 'JDK17'
         maven 'Maven-3.10'
     }
 
