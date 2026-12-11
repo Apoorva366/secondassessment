@@ -1,4 +1,4 @@
-﻿pipeline {
+pipeline {
     agent any
 
     tools {
@@ -9,7 +9,6 @@
     stages {
         stage('SCM Synchronization') {
             steps {
-                echo 'Pulling source code from GitHub'
                 checkout scm
             }
         }
@@ -20,7 +19,7 @@
             }
         }
 
-        stage('Compilation & Automated Testing') {
+        stage('Compilation and Testing') {
             steps {
                 bat 'mvn -B clean package'
                 junit '**/target/surefire-reports/*.xml'
@@ -33,15 +32,6 @@
                     bat 'mvn -B sonar:sonar'
                 }
             }
-        }
-    }
-
-    post {
-        success {
-            echo 'Pipeline completed successfully!'
-        }
-        failure {
-            echo 'Pipeline failed. Check the console output.'
         }
     }
 }
